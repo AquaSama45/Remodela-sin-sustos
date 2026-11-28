@@ -4,15 +4,15 @@ import { PROYECTOS_INICIALES } from './Dashboard'
 import AlcanceForm from '../features/proyectos/AlcanceForm'
 import ComparadorCotizaciones from '../features/cotizaciones/ComparadorCotizaciones'
 import HitosPagoPanel from '../features/hitos/HitosPagoPanel'
-import {
-  Building2,
-  ArrowLeft,
-  Layers,
-  FileSpreadsheet,
-  TrendingUp,
-  DollarSign,
-  AlertTriangle,
-} from 'lucide-react'
+import { ArrowLeft, Layers, FileSpreadsheet, TrendingUp, DollarSign, AlertTriangle } from 'lucide-react'
+import { Badge, Tabs, EmptyState } from '../components/ui'
+
+const PESTANAS = [
+  { id: 'alcance', label: '1. Alcance Oficial', icon: Layers },
+  { id: 'cotizaciones', label: '2. Cotizaciones y Acuerdo', icon: FileSpreadsheet },
+  { id: 'avance', label: '3. Avance de Obra', icon: TrendingUp },
+  { id: 'pagos', label: '4. Hitos y Pagos', icon: DollarSign },
+]
 
 export default function ProyectoDetalle() {
   const { id } = useParams()
@@ -29,86 +29,46 @@ export default function ProyectoDetalle() {
       <div className="no-print">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-stone-800 transition-colors mb-3"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Volver al Portafolio</span>
         </Link>
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-stone-200">
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{proyecto.nombre}</h1>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-2xl font-bold text-stone-900">{proyecto.nombre}</h1>
               {proyecto.alerta && (
-                <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-0.5 rounded-full border border-rose-200">
+                <Badge tono="alerta">
                   <AlertTriangle className="w-3 h-3" />
                   Desviación +{proyecto.desviacion}%
-                </span>
+                </Badge>
               )}
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-sm text-stone-500 mt-1">
               Cliente: <strong>{proyecto.cliente}</strong> · Modalidad: {proyecto.contratista}
             </p>
           </div>
 
           <div className="text-left sm:text-right">
-            <div className="text-xs text-slate-400">Presupuesto Asignado</div>
-            <div className="text-lg font-bold text-slate-900">{formatearDinero(proyecto.presupuesto)}</div>
+            <div className="text-xs font-semibold text-stone-400 uppercase tracking-wider">Presupuesto Asignado</div>
+            <div className="cifra-destacada text-lg font-bold text-stone-900 mt-0.5">
+              {formatearDinero(proyecto.presupuesto)}
+            </div>
           </div>
         </div>
       </div>
 
       {/* Barra de pestañas (OCULTO EN IMPRESIÓN) */}
-      <div className="border-b border-slate-200 no-print">
-        <nav className="flex space-x-6">
-          <button
-            onClick={() => setTabActiva('alcance')}
-            className={`pb-3 text-xs font-bold flex items-center gap-2 border-b-2 transition-all ${
-              tabActiva === 'alcance'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <Layers className="w-4 h-4" />
-            <span>1. Alcance Oficial (US-01)</span>
-          </button>
-
-          <button
-            onClick={() => setTabActiva('cotizaciones')}
-            className={`pb-3 text-xs font-bold flex items-center gap-2 border-b-2 transition-all ${
-              tabActiva === 'cotizaciones'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <FileSpreadsheet className="w-4 h-4" />
-            <span>2. Cotizaciones y Acuerdo (US-03/04)</span>
-          </button>
-
-          <button
-            onClick={() => setTabActiva('avance')}
-            className={`pb-3 text-xs font-bold flex items-center gap-2 border-b-2 transition-all ${
-              tabActiva === 'avance'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <TrendingUp className="w-4 h-4" />
-            <span>3. Avance de Obra ({proyecto.avance}%)</span>
-          </button>
-
-          <button
-            onClick={() => setTabActiva('pagos')}
-            className={`pb-3 text-xs font-bold flex items-center gap-2 border-b-2 transition-all ${
-              tabActiva === 'pagos'
-                ? 'border-indigo-600 text-indigo-600'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <DollarSign className="w-4 h-4" />
-            <span>4. Hitos y Pagos (US-07)</span>
-          </button>
-        </nav>
+      <div className="no-print">
+        <Tabs
+          tabs={PESTANAS.map((t) =>
+            t.id === 'avance' ? { ...t, label: `3. Avance de Obra (${proyecto.avance}%)` } : t,
+          )}
+          activa={tabActiva}
+          onChange={setTabActiva}
+        />
       </div>
 
       {/* Contenido de la pestaña activa */}
@@ -118,14 +78,11 @@ export default function ProyectoDetalle() {
         {tabActiva === 'cotizaciones' && <ComparadorCotizaciones proyecto={proyecto} />}
 
         {tabActiva === 'avance' && (
-          <div className="bg-white p-8 rounded-xl border border-slate-200 text-center space-y-3">
-            <TrendingUp className="w-10 h-10 text-emerald-500 mx-auto" />
-            <h3 className="text-base font-bold text-slate-900">Historial y Desviaciones de Avance</h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
-              Los reportes que envían los contratistas desde su celular en campo (US-05) se reflejan aquí en tiempo real
-              con cálculo automático de desviación (US-06).
-            </p>
-          </div>
+          <EmptyState
+            icon={TrendingUp}
+            title="Historial y Desviaciones de Avance"
+            description="Los reportes que envían los contratistas desde su celular en campo (US-05) se reflejan aquí en tiempo real con cálculo automático de desviación (US-06)."
+          />
         )}
 
         {tabActiva === 'pagos' && <HitosPagoPanel proyecto={proyecto} />}
