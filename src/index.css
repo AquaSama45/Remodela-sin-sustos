@@ -2,26 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   SISTEMA DE DISEÑO — "Constructivo pro"
+   · Cuerpo de UI: Inter — legibilidad para interfaces densas
+   · Marca y títulos: Century Schoolbook — elegancia y dramatismo
+   · Fondo crema cálido, neutros piedra, único acento ámbar quemado
+   ============================================================ */
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: #f5f5f4; /* stone-100: crema cálido */
+    color: #1c1917;            /* stone-900: grafito cálido */
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Century Schoolbook: identidad de la marca.
+     Títulos, cifras clave y documentos formales — no el body de la UI. */
+  h1, h2, h3, h4, h5, h6,
+  .font-display,
+  .titulo-formal {
+    font-family: "Century Schoolbook", "New Century Schoolbook", "TeX Gyre Schola", Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
 @layer utilities {
   .font-serif-schoolbook {
     font-family: "Century Schoolbook", "New Century Schoolbook", "TeX Gyre Schola", Georgia, serif !important;
   }
-}
 
-/* Aplicar Century Schoolbook a todos los encabezados y documentos formales */
-h1, h2, h3, h4, h5, h6,
-.font-serif,
-.titulo-formal {
-  font-family: "Century Schoolbook", "New Century Schoolbook", "TeX Gyre Schola", Georgia, serif;
-  letter-spacing: -0.015em;
-}
-
-body {
-  margin: 0;
-  font-family: "Century Schoolbook", "New Century Schoolbook", Georgia, system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  background-color: #f8fafc;
-  color: #0f172a;
+  /* Cifras destacadas: la serif transmite solidez y confianza */
+  .cifra-destacada {
+    font-family: "Century Schoolbook", "New Century Schoolbook", "TeX Gyre Schola", Georgia, serif;
+    letter-spacing: -0.015em;
+  }
 }
 
 /* ========================================================
