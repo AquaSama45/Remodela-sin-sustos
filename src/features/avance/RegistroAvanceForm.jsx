@@ -142,10 +142,10 @@ export default function RegistroAvanceForm() {
 
   if (misProyectos.length === 0) {
     return (
-      <div className="p-6 bg-amber-50 rounded-xl border border-amber-200 text-center text-sm text-amber-800">
-        <AlertTriangle className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+      <div className="p-6 bg-stone-50 rounded-xl border border-stone-200 text-center text-sm text-stone-700">
+        <AlertTriangle className="w-8 h-8 text-stone-400 mx-auto mb-2" />
         <p className="font-bold">No tienes obras asignadas</p>
-        <p className="text-xs text-amber-700 mt-1">
+        <p className="text-xs text-stone-500 mt-1">
           Comunícate con la coordinación de Obra Clara para ser vinculado a un proyecto.
         </p>
       </div>
@@ -154,18 +154,18 @@ export default function RegistroAvanceForm() {
 
   if (enviadoExitoso) {
     return (
-      <div className="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 text-center animate-fade-in">
-        <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner">
+      <div className="bg-white rounded-xl p-6 border border-stone-200 text-center animate-fade-in">
+        <div className="w-14 h-14 bg-stone-100 text-stone-700 rounded-full flex items-center justify-center mx-auto mb-3">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="text-lg font-bold text-slate-800">¡Avance registrado con éxito!</h3>
-        <p className="text-slate-600 text-xs mt-1 mb-4">
+        <h3 className="text-lg font-bold text-stone-900">¡Avance registrado con éxito!</h3>
+        <p className="text-stone-500 text-xs mt-1 mb-4">
           El reporte para <strong>{proyectoActual?.nombre}</strong> quedó guardado. El borrador local se ha limpiado.
         </p>
 
         {form.tieneDesviacion && (
-          <div className="bg-amber-100/70 border border-amber-300 p-3 rounded-xl text-left text-xs text-amber-900 mb-5">
-            <span className="font-bold block">⚠️ Alerta generada (US-06):</span>
+          <div className="bg-alerta-light border border-alerta-border p-3 rounded-lg text-left text-xs text-alerta mb-5">
+            <span className="font-bold block">Alerta generada (US-06):</span>
             Se notificó a la coordinación sobre la desviación de costo/tiempo reportada.
           </div>
         )}
@@ -178,7 +178,7 @@ export default function RegistroAvanceForm() {
               porcentaje: form.porcentaje,
             })
           }}
-          className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors shadow-sm"
+          className="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-lg text-sm transition-colors shadow-card"
         >
           Registrar otro reporte
         </button>
@@ -190,9 +190,9 @@ export default function RegistroAvanceForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       {/* Selector o indicador de obra asignada */}
       <div>
-        <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
+        <label className="block text-xs font-bold text-stone-700 mb-1 flex items-center justify-between">
           <span>Obra asignada:</span>
-          <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-100 px-2 py-0.5 rounded-full">
+          <span className="text-xs text-stone-600 font-semibold bg-stone-100 px-2 py-0.5 rounded-full border border-stone-200">
             {misProyectos.length === 1 ? '1 obra asignada' : `${misProyectos.length} obras asignadas`}
           </span>
         </label>
@@ -201,7 +201,7 @@ export default function RegistroAvanceForm() {
           <select
             value={proyectoId}
             onChange={(e) => setProyectoId(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="w-full bg-white border border-stone-300 rounded-lg px-3 py-2.5 text-sm font-medium text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
           >
             {misProyectos.map((p) => (
               <option key={p.id} value={p.id}>
@@ -210,11 +210,11 @@ export default function RegistroAvanceForm() {
             ))}
           </select>
         ) : (
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-2.5">
-            <Building className="w-5 h-5 text-emerald-600 shrink-0" />
+          <div className="p-3 bg-stone-50 border border-stone-200 rounded-lg flex items-center gap-2.5">
+            <Building className="w-5 h-5 text-stone-500 shrink-0" />
             <div className="text-xs">
-              <div className="font-bold text-slate-900">{proyectoActual?.nombre}</div>
-              <div className="text-slate-500 text-[11px]">Avance oficial previo: {proyectoActual?.avancePrevio}%</div>
+              <div className="font-bold text-stone-900">{proyectoActual?.nombre}</div>
+              <div className="text-stone-500 text-xs">Avance oficial previo: {proyectoActual?.avancePrevio}%</div>
             </div>
           </div>
         )}
@@ -222,11 +222,11 @@ export default function RegistroAvanceForm() {
 
       {/* Partida de trabajo */}
       <div>
-        <label className="block text-xs font-bold text-slate-700 mb-1">Partida o rubro reportado</label>
+        <label className="block text-xs font-bold text-stone-700 mb-1">Partida o rubro reportado</label>
         <select
           value={form.partida}
           onChange={(e) => updateField('partida', e.target.value)}
-          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
         >
           {PARTIDAS_MOCK.map((partida) => (
             <option key={partida} value={partida}>
@@ -239,8 +239,8 @@ export default function RegistroAvanceForm() {
       {/* Porcentaje de avance acumulado */}
       <div>
         <div className="flex justify-between items-center mb-1">
-          <label className="text-xs font-bold text-slate-700">Porcentaje de avance total</label>
-          <span className="text-sm font-black text-emerald-600">{form.porcentaje}%</span>
+          <label className="text-xs font-bold text-stone-700">Porcentaje de avance total</label>
+          <span className="text-sm font-bold text-brand-700">{form.porcentaje}%</span>
         </div>
         <input
           type="range"
@@ -249,9 +249,9 @@ export default function RegistroAvanceForm() {
           step="5"
           value={form.porcentaje}
           onChange={(e) => updateField('porcentaje', e.target.value)}
-          className="w-full accent-emerald-600 h-2 bg-slate-200 rounded-lg cursor-pointer"
+          className="w-full accent-brand-600 h-2 bg-stone-200 rounded-lg cursor-pointer"
         />
-        <div className="flex justify-between text-[10px] text-slate-400 mt-1">
+        <div className="flex justify-between text-xs text-stone-400 mt-1">
           <span>0% (Inicio)</span>
           <span>Último registrado: {proyectoActual?.avancePrevio}%</span>
           <span>100% (Final)</span>
@@ -260,7 +260,7 @@ export default function RegistroAvanceForm() {
 
       {/* Costo real de materiales incurrido */}
       <div>
-        <label className="block text-xs font-bold text-slate-700 mb-1">
+        <label className="block text-xs font-bold text-stone-700 mb-1">
           Costo real de materiales en esta jornada (COP)
         </label>
         <input
@@ -269,40 +269,40 @@ export default function RegistroAvanceForm() {
           placeholder="Ej: 1250000"
           value={form.costoIncurrido}
           onChange={(e) => updateField('costoIncurrido', e.target.value)}
-          className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full bg-white border border-stone-300 rounded-lg px-3 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
         />
-        <p className="text-[11px] text-slate-500 mt-0.5">
+        <p className="text-xs text-stone-500 mt-0.5">
           Registrar el costo el mismo día evita sobrecostos tardíos (RF-09).
         </p>
       </div>
 
       {/* Descripción del avance */}
       <div>
-        <label className="block text-xs font-bold text-slate-700 mb-1">Descripción del trabajo ejecutado</label>
+        <label className="block text-xs font-bold text-stone-700 mb-1">Descripción del trabajo ejecutado</label>
         <textarea
           rows="3"
           placeholder="Describe brevemente qué se instaló, demolió o terminó hoy..."
           value={form.descripcion}
           onChange={(e) => updateField('descripcion', e.target.value)}
-          className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full bg-white border border-stone-300 rounded-lg p-3 text-sm text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
         />
       </div>
 
       {/* Checkbox de desviación de costo o tiempo */}
-      <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-        <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-800">
+      <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-2">
+        <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-stone-800">
           <input
             type="checkbox"
             checked={form.tieneDesviacion}
             onChange={(e) => updateField('tieneDesviacion', e.target.checked)}
-            className="w-4 h-4 text-emerald-600 rounded accent-emerald-600"
+            className="w-4 h-4 rounded accent-brand-600"
           />
           <span>¿Hubo algún sobrecosto o retraso imprevisto?</span>
         </label>
 
         {form.tieneDesviacion && (
           <div className="pt-2 animate-fade-in">
-            <label className="block text-[11px] font-bold text-amber-800 mb-1">
+            <label className="block text-xs font-bold text-alerta mb-1">
               Motivo de la desviación (Alerta inmediata US-06)
             </label>
             <input
@@ -310,7 +310,7 @@ export default function RegistroAvanceForm() {
               placeholder="Ej: Fuga oculta en tubería antigua de gas"
               value={form.motivoDesviacion}
               onChange={(e) => updateField('motivoDesviacion', e.target.value)}
-              className="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full bg-white border border-alerta-border rounded-lg px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-alerta focus:ring-2 focus:ring-alerta/15"
               required
             />
           </div>
@@ -319,23 +319,23 @@ export default function RegistroAvanceForm() {
 
       {/* Mensaje de error de regla de negocio */}
       {errorValidacion && (
-        <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-rose-800 text-xs flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+        <div className="p-3 bg-alerta-light border border-alerta-border rounded-lg text-alerta text-xs flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 text-alerta shrink-0 mt-0.5" />
           <span>{errorValidacion}</span>
         </div>
       )}
 
       {/* Estado del guardado automático en local */}
-      <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+      <div className="flex items-center justify-between text-xs text-stone-400 px-1">
         <div className="flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-slate-400" />
+          <Clock className="w-3.5 h-3.5 text-stone-400" />
           <span>{ultimoGuardado ? `Borrador guardado: ${ultimoGuardado}` : 'Sin cambios pendientes'}</span>
         </div>
         {ultimoGuardado && (
           <button
             type="button"
             onClick={handleLimpiarBorrador}
-            className="text-rose-600 hover:text-rose-700 flex items-center gap-1 font-medium"
+            className="text-alerta hover:opacity-80 flex items-center gap-1 font-medium"
           >
             <RotateCcw className="w-3 h-3" />
             Descartar borrador
@@ -347,7 +347,7 @@ export default function RegistroAvanceForm() {
       <button
         type="submit"
         disabled={cargando}
-        className="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 min-h-[44px]"
+        className="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-lg text-sm transition-all shadow-card flex items-center justify-center gap-2 min-h-[44px]"
       >
         <HardHat className="w-4 h-4" />
         <span>{cargando ? 'Enviando avance...' : 'Guardar y Reportar Avance'}</span>

@@ -238,40 +238,40 @@ export default function CotizacionForm({ proyecto }) {
   return (
     <div className="space-y-4">
       {/* 1. Panel Colapsable de Alcance Oficial */}
-      <div className="bg-indigo-50/80 border border-indigo-200 rounded-2xl overflow-hidden shadow-2xs">
+      <div className="bg-stone-50 border border-stone-200 rounded-xl overflow-hidden">
         <button
           type="button"
           onClick={() => setMostrarAlcance(!mostrarAlcance)}
-          className="w-full p-3.5 flex items-center justify-between text-left text-xs font-bold text-indigo-950 hover:bg-indigo-100/50 transition-colors"
+          className="w-full p-3.5 flex items-center justify-between text-left text-xs font-bold text-stone-700 hover:bg-stone-100/60 transition-colors"
         >
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-indigo-600" />
+            <Layers className="w-4 h-4 text-stone-500" />
             <span>Ver Alcance Oficial a cotizar (US-01)</span>
           </div>
           {mostrarAlcance ? (
-            <ChevronUp className="w-4 h-4 text-indigo-600" />
+            <ChevronUp className="w-4 h-4 text-stone-500" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-indigo-600" />
+            <ChevronDown className="w-4 h-4 text-stone-500" />
           )}
         </button>
 
         {mostrarAlcance && (
-          <div className="p-4 pt-1 border-t border-indigo-100 bg-white/70 space-y-3 text-xs">
-            <p className="text-slate-600 text-[11px]">
+          <div className="p-4 pt-1 border-t border-stone-100 bg-white/70 space-y-3 text-xs">
+            <p className="text-stone-500 text-xs">
               Tu cotización debe cubrir con precisión las siguientes partidas y materiales requeridos por la coordinación:
             </p>
             {alcanceOficial.map((amb) => (
-              <div key={amb.id} className="p-2.5 bg-white rounded-xl border border-slate-200 space-y-2">
-                <div className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
+              <div key={amb.id} className="p-2.5 bg-white rounded-lg border border-stone-200 space-y-2">
+                <div className="font-bold text-stone-800 text-xs flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-brand-500"></span>
                   <span>Ambiente: {amb.nombre}</span>
                 </div>
                 <div className="pl-3.5 space-y-1.5">
                   {amb.partidas?.map((part) => (
-                    <div key={part.id} className="text-[11px] text-slate-700">
+                    <div key={part.id} className="text-xs text-stone-600">
                       <span className="font-medium">• {part.nombre}</span>
                       {part.materiales?.length > 0 && (
-                        <div className="text-[10px] text-slate-500 pl-2">
+                        <div className="text-xs text-stone-400 pl-2">
                           Materiales: {part.materiales.join(', ')}
                         </div>
                       )}
@@ -286,19 +286,19 @@ export default function CotizacionForm({ proyecto }) {
 
       {/* Estado: Cotización ya enviada */}
       {esEnviada && (
-        <div className="bg-emerald-50 border-2 border-emerald-500/60 p-4 rounded-2xl flex items-start gap-3 shadow-sm">
-          <div className="p-2 bg-emerald-600 text-white rounded-xl shrink-0 mt-0.5">
+        <div className="bg-stone-50 border border-stone-300 p-4 rounded-xl flex items-start gap-3">
+          <div className="p-2 bg-stone-800 text-white rounded-lg shrink-0 mt-0.5">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="text-xs">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-emerald-950 text-sm">Cotización ENVIADA</span>
-              <span className="bg-emerald-100 text-emerald-800 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border border-emerald-300">
+              <span className="font-bold text-stone-900 text-sm">Cotización ENVIADA</span>
+              <span className="bg-stone-800 text-white text-xs font-bold px-2 py-0.5 rounded-full border border-stone-800">
                 <Lock className="w-3 h-3 inline mr-1" />
                 BLOQUEADA
               </span>
             </div>
-            <p className="text-emerald-800 text-[11px] mt-1">
+            <p className="text-stone-600 text-xs mt-1">
               Tu cotización fue enviada a la coordinación de Obra Clara por un total de{' '}
               <strong>{formatearDinero(totalCotizado)}</strong>. Cumpliendo la regla <strong>US-02</strong>, la cotización
               enviada no es editable directamente para garantizar la transparencia de la comparación (<strong>US-03</strong>).
@@ -310,14 +310,14 @@ export default function CotizacionForm({ proyecto }) {
       {/* Formulario Phone-First */}
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Totalizador flotante */}
-        <div className="bg-slate-900 text-white p-4 rounded-2xl shadow-lg border border-slate-800">
-          <div className="text-[11px] text-slate-400 font-medium uppercase tracking-wider">
+        <div className="bg-stone-900 text-white p-4 rounded-xl shadow-card border border-stone-800">
+          <div className="text-xs text-stone-400 font-medium uppercase tracking-wider">
             Total Propuesta Económica
           </div>
-          <div className="text-2xl font-black text-emerald-400 mt-0.5 tracking-tight">
+          <div className="cifra-destacada text-2xl font-bold text-brand-300 mt-0.5 tracking-tight">
             {formatearDinero(totalCotizado)}
           </div>
-          <div className="text-[10px] text-slate-400 mt-1 flex justify-between">
+          <div className="text-xs text-stone-400 mt-1 flex justify-between">
             <span>Mat: {formatearDinero(mat)}</span>
             <span>MO: {formatearDinero(mo)}</span>
             <span>Imprev: {formatearDinero(imp)}</span>
@@ -326,11 +326,11 @@ export default function CotizacionForm({ proyecto }) {
 
         {/* 1. Costo Materiales */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
             1. Costo estimado de materiales (COP) *
           </label>
           <div className="relative">
-            <span className="absolute left-3 top-2.5 text-slate-400 text-sm">$</span>
+            <span className="absolute left-3 top-2.5 text-stone-400 text-sm">$</span>
             <input
               type="number"
               min="0"
@@ -339,7 +339,7 @@ export default function CotizacionForm({ proyecto }) {
               disabled={esEnviada}
               value={form.costoMateriales}
               onChange={(e) => updateField('costoMateriales', sanitizarPositivo(e.target.value))}
-              className="w-full bg-slate-50 disabled:bg-slate-100 border border-slate-300 rounded-xl pl-8 pr-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-white disabled:bg-stone-100 border border-stone-300 rounded-lg pl-8 pr-3 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
               required
             />
           </div>
@@ -347,11 +347,11 @@ export default function CotizacionForm({ proyecto }) {
 
         {/* 2. Costo Mano de Obra */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
             2. Costo mano de obra calificada (COP) *
           </label>
           <div className="relative">
-            <span className="absolute left-3 top-2.5 text-slate-400 text-sm">$</span>
+            <span className="absolute left-3 top-2.5 text-stone-400 text-sm">$</span>
             <input
               type="number"
               min="0"
@@ -360,7 +360,7 @@ export default function CotizacionForm({ proyecto }) {
               disabled={esEnviada}
               value={form.costoManoObra}
               onChange={(e) => updateField('costoManoObra', sanitizarPositivo(e.target.value))}
-              className="w-full bg-slate-50 disabled:bg-slate-100 border border-slate-300 rounded-xl pl-8 pr-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-white disabled:bg-stone-100 border border-stone-300 rounded-lg pl-8 pr-3 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
               required
             />
           </div>
@@ -368,11 +368,11 @@ export default function CotizacionForm({ proyecto }) {
 
         {/* 3. Imprevistos */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
             3. Fondo de imprevistos sugerido (COP)
           </label>
           <div className="relative">
-            <span className="absolute left-3 top-2.5 text-slate-400 text-sm">$</span>
+            <span className="absolute left-3 top-2.5 text-stone-400 text-sm">$</span>
             <input
               type="number"
               min="0"
@@ -381,18 +381,18 @@ export default function CotizacionForm({ proyecto }) {
               disabled={esEnviada}
               value={form.imprevistos}
               onChange={(e) => updateField('imprevistos', sanitizarPositivo(e.target.value))}
-              className="w-full bg-slate-50 disabled:bg-slate-100 border border-slate-300 rounded-xl pl-8 pr-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-white disabled:bg-stone-100 border border-stone-300 rounded-lg pl-8 pr-3 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
             />
           </div>
         </div>
 
         {/* 4. Tiempo de ejecución */}
         <div>
-          <label className="block text-xs font-bold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-stone-600 mb-1.5">
             4. Tiempo de ejecución estimado (días hábiles) *
           </label>
           <div className="relative">
-            <Clock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Clock className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
             <input
               type="number"
               min="1"
@@ -401,29 +401,29 @@ export default function CotizacionForm({ proyecto }) {
               disabled={esEnviada}
               value={form.tiempoDias}
               onChange={(e) => updateField('tiempoDias', sanitizarPositivo(e.target.value))}
-              className="w-full bg-slate-50 disabled:bg-slate-100 border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-white disabled:bg-stone-100 border border-stone-300 rounded-lg pl-9 pr-3 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
               required
             />
           </div>
         </div>
 
         {/* 5. Forma de Pago por Hitos (100% Personalizable y con suma exacta de 100%) */}
-        <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+        <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <label className="block text-xs font-bold text-slate-800">
+              <label className="block text-xs font-bold text-stone-800">
                 5. Forma de pago propuesta por hitos *
               </label>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-stone-500">
                 Personaliza la descripción y porcentaje (%) de cada hito.
               </p>
             </div>
 
             {/* Indicador de suma total de porcentajes */}
             <span
-              className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${porcentajesValidos
-                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                  : 'bg-rose-100 text-rose-800 border-rose-300 animate-pulse'
+              className={`text-xs font-bold px-2.5 py-1 rounded-full border ${porcentajesValidos
+                  ? 'bg-stone-800 text-white border-stone-800'
+                  : 'bg-alerta-light text-alerta border-alerta-border animate-pulse'
                 }`}
             >
               Total: {sumaPorcentajes}% {porcentajesValidos ? '✓' : '(debe ser 100%)'}
@@ -436,10 +436,10 @@ export default function CotizacionForm({ proyecto }) {
               return (
                 <div
                   key={hito.id || idx}
-                  className="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2"
+                  className="p-2.5 bg-white rounded-lg border border-stone-200 space-y-2"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-slate-400 w-5 shrink-0">
+                    <span className="text-xs font-bold text-stone-400 w-5 shrink-0">
                       #{idx + 1}
                     </span>
                     <input
@@ -448,13 +448,13 @@ export default function CotizacionForm({ proyecto }) {
                       placeholder="Descripción del hito (ej: Anticipo, Avance 50%)..."
                       value={hito.descripcion}
                       onChange={(e) => actualizarHito(idx, 'descripcion', e.target.value)}
-                      className="flex-1 bg-slate-50 disabled:bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                      className="flex-1 bg-white disabled:bg-stone-100 border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs text-stone-900 font-medium focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/25"
                     />
                     {!esEnviada && form.hitos.length > 1 && (
                       <button
                         type="button"
                         onClick={() => eliminarHito(idx)}
-                        className="text-slate-400 hover:text-rose-600 p-1 transition-colors"
+                        className="text-stone-400 hover:text-alerta p-1 transition-colors"
                         title="Eliminar hito"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -464,7 +464,7 @@ export default function CotizacionForm({ proyecto }) {
 
                   <div className="flex items-center justify-between pl-7 text-xs">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] font-semibold text-slate-500">Porcentaje:</span>
+                      <span className="text-xs font-semibold text-stone-500">Porcentaje:</span>
                       <div className="relative w-20">
                         <input
                           type="number"
@@ -474,13 +474,13 @@ export default function CotizacionForm({ proyecto }) {
                           disabled={esEnviada}
                           value={hito.porcentaje}
                           onChange={(e) => actualizarHito(idx, 'porcentaje', e.target.value)}
-                          className="w-full bg-slate-50 disabled:bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-900 text-right pr-6 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                          className="w-full bg-white disabled:bg-stone-100 border border-stone-300 rounded-lg px-2 py-1 text-xs font-bold text-stone-900 text-right pr-6 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/25"
                         />
-                        <span className="absolute right-2 top-1 text-slate-400 text-xs font-bold">%</span>
+                        <span className="absolute right-2 top-1 text-stone-400 text-xs font-bold">%</span>
                       </div>
                     </div>
 
-                    <div className="text-[11px] font-bold text-emerald-700">
+                    <div className="text-xs font-bold text-brand-700">
                       Equivale a: {formatearDinero(valorHito)}
                     </div>
                   </div>
@@ -493,21 +493,21 @@ export default function CotizacionForm({ proyecto }) {
             <button
               type="button"
               onClick={agregarHito}
-              className="w-full py-2 bg-white hover:bg-slate-100 border border-dashed border-slate-300 rounded-xl text-xs font-bold text-slate-700 flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+              className="w-full py-2 bg-white hover:bg-stone-100 border border-dashed border-stone-300 rounded-lg text-xs font-bold text-stone-700 flex items-center justify-center gap-1.5 transition-colors"
             >
-              <Plus className="w-3.5 h-3.5 text-emerald-600" />
+              <Plus className="w-3.5 h-3.5 text-brand-600" />
               <span>Agregar otro hito de pago</span>
             </button>
           )}
         </div>
 
         {/* 6. Cláusula de Exclusiones */}
-        <div className="p-3.5 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-2.5">
+        <div className="p-3.5 bg-stone-50 border border-stone-200 rounded-xl space-y-2.5">
           <div>
-            <label className="block text-xs font-bold text-amber-950 mb-0.5">
+            <label className="block text-xs font-bold text-stone-800 mb-0.5">
               6. Exclusiones de la cotización
             </label>
-            <p className="text-[11px] text-amber-800 leading-tight">
+            <p className="text-xs text-stone-500 leading-tight">
               Especifica qué <strong>NO</strong> incluye tu precio (ej: retiro de escombros, accesorios de lujo, iluminación).
             </p>
           </div>
@@ -523,7 +523,7 @@ export default function CotizacionForm({ proyecto }) {
                 updateField('declaraSinExclusiones', false)
               }
             }}
-            className="w-full bg-white disabled:bg-slate-100 border border-amber-300 rounded-xl p-2.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="w-full bg-white disabled:bg-stone-100 border border-stone-300 rounded-lg p-2.5 text-xs text-stone-900 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25"
           />
 
           {(!form.exclusiones || form.exclusiones.trim().length === 0) && (
@@ -533,9 +533,9 @@ export default function CotizacionForm({ proyecto }) {
                 disabled={esEnviada}
                 checked={form.declaraSinExclusiones}
                 onChange={(e) => updateField('declaraSinExclusiones', e.target.checked)}
-                className="accent-amber-600 w-4 h-4 mt-0.5"
+                className="accent-brand-600 w-4 h-4 mt-0.5"
               />
-              <span className="text-[11px] font-bold text-amber-950">
+              <span className="text-xs font-bold text-stone-800">
                 Declaro expresamente que NO hay exclusiones y este precio cubre el 100% de la obra.
               </span>
             </label>
@@ -544,8 +544,8 @@ export default function CotizacionForm({ proyecto }) {
 
         {/* Mensaje de error de validación */}
         {errorValidacion && (
-          <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-rose-800 text-xs flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="p-3 bg-alerta-light border border-alerta-border rounded-lg text-alerta text-xs flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-alerta shrink-0 mt-0.5" />
             <span>{errorValidacion}</span>
           </div>
         )}
@@ -556,9 +556,9 @@ export default function CotizacionForm({ proyecto }) {
             <button
               type="submit"
               disabled={cargando || !porcentajesValidos}
-              className={`w-full min-h-[46px] text-white font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 ${porcentajesValidos
-                  ? 'bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99]'
-                  : 'bg-slate-400 cursor-not-allowed'
+              className={`w-full min-h-[46px] text-white font-bold py-3 px-4 rounded-lg text-sm transition-all shadow-card flex items-center justify-center gap-2 ${porcentajesValidos
+                  ? 'bg-brand-600 hover:bg-brand-700 active:scale-[0.99]'
+                  : 'bg-stone-300 cursor-not-allowed'
                 }`}
             >
               <Send className="w-4 h-4" />
@@ -572,12 +572,12 @@ export default function CotizacionForm({ proyecto }) {
             </button>
 
             {ultimoGuardado && (
-              <div className="flex items-center justify-between text-[11px] text-slate-400 px-1 pt-1">
+              <div className="flex items-center justify-between text-xs text-stone-400 px-1 pt-1">
                 <span>Borrador guardado: {ultimoGuardado}</span>
                 <button
                   type="button"
                   onClick={handleLimpiarBorrador}
-                  className="text-rose-600 hover:underline flex items-center gap-1"
+                  className="text-alerta hover:underline flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" /> Descartar
                 </button>
