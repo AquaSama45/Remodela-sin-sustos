@@ -18,18 +18,29 @@ npm install
 ```
 
 ### 1.2 Archivo de Entorno (`.env`)
-Crear el archivo `.env` en la raíz del repositorio con los valores aprovisionados de Supabase y Resend:
-```env
-VITE_SUPABASE_URL=https://gbrbzrywoczjyjbndsfa.supabase.co
-VITE_SUPABASE_ANON_KEY=sb_publishable_xPjzWyDTlmG9nNL1Y0XASw_6Y9_4Lpt
-SUPABASE_SECRET_KEY=sb_secret_lSCuUDf2xTuwwTYlz4nDVA_Uy7MvjEn
-SEED_PASSWORD=Remodela2026
-RESEND_API_KEY=re_AG1djDHw_Bob97X9XPJ9nTw283AQkEfPC
-CORREO_REDIRIGIR_A=juanesacevedop1101@gmail.com
+
+Copiar `.env.example` a `.env` en la raíz del repositorio y completar cada valor
+con las credenciales propias de Supabase y Resend. **El archivo `.env` nunca se
+commitea**: está en `.gitignore`.
+
+```bash
+cp .env.example .env
 ```
 
----
+```env
+# Públicas: viajan al navegador, protegidas por RLS
+VITE_SUPABASE_URL=https://<tu-project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<publishable key del proyecto>
 
+# Privadas: solo backend. Nunca con prefijo VITE_
+SUPABASE_SECRET_KEY=<secret key del proyecto>
+RESEND_API_KEY=<API key de Resend>
+SEED_PASSWORD=<contraseña para los usuarios de prueba del seed>
+CORREO_REDIRIGIR_A=<correo que recibe las notificaciones en desarrollo>
+```
+
+> Dónde se obtienen: la URL y la publishable key en Supabase → Settings → API Keys;
+> la secret key en esa misma pantalla; la de Resend en su Dashboard → API Keys.
 ## 2. Scripts de Población y Pruebas Automáticas
 
 El repositorio incluye scripts en NodeJS para poblar la base de datos y verificar la lógica de negocio de punta a punta:
