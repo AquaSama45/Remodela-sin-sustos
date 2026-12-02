@@ -71,6 +71,17 @@ async function usuario({
     });
     if (e2) throw new Error(e2.message);
     id = lista.users.find((u) => u.email === email)?.id;
+
+        if (!id) throw new Error(`${email}: existe pero no aparece en listUsers`);
+    // El usuario ya existía: se le reescribe contraseña y rol para que volver a
+    // sembrar deje el entorno idéntico a una siembra desde cero.
+    const { error: e3 } = await db.auth.admin.updateUserById(id, {
+      password,
+      email_confirm: true,
+      app_metadata: { rol },
+      user_metadata: { nombre },
+    });
+    if (e3) throw new Error(`${email}: ${e3.message}`);
   }
 
   // El trigger crear_perfil ya creó la fila; aquí la vinculamos a su entidad de negocio
